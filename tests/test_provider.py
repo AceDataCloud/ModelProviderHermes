@@ -106,7 +106,7 @@ if has_wire:
     expected.update(catalog['anthropic_messages'])
 assert len(p.fallback_models) == len(expected) and set(p.fallback_models) == expected
 assert p.fallback_models[0] == 'gpt-6.2-sol'
-assert 'gpt-4o-image' in expected
+assert {'gpt-4o-image', 'gpt-4o-all', 'gpt-5-all', 'gpt-5.1-all'}.isdisjoint(expected)
 assert 'claude-sonnet-5-5' in catalog['chat_completions'] and 'claude-sonnet-5-5' in p.fallback_models
 if has_wire:
     from hermes_cli.models import merge_profile_catalog
@@ -201,7 +201,7 @@ try:
     profile = get_provider_profile('acedatacloud')
     base = f'http://127.0.0.1:{server.server_port}'
     models = profile.fetch_models(api_key='catalog-test', base_url=base)
-    expected = {'gpt-6.2-sol', 'gpt-4.1', 'gpt-4.1-mini', 'gpt-4o-image', 'gemini-4-neon', 'deepseek-flash', 'claude-sonnet-5-5'}
+    expected = {'gpt-6.2-sol', 'gpt-4.1', 'gpt-4.1-mini', 'gemini-4-neon', 'deepseek-flash', 'claude-sonnet-5-5'}
     assert models[0] == 'gpt-6.2-sol' and set(models) == expected
     assert len(models) == len(expected)
     assert requests[0] == ('/models', 'Bearer catalog-test')
